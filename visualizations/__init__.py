@@ -1,1 +1,1 @@
-"""SecurePath Intelligence Toolkit - Visualization Components."""
+# chart widgets

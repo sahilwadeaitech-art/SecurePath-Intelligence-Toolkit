@@ -1,88 +1,45 @@
-# Contributing to SecurePath Intelligence Toolkit
+# Contributing
 
-Thank you for your interest in contributing! This project welcomes contributions that improve the educational value, visualization quality, and overall user experience.
+Contributions are welcome — especially around new protocol visualizations, UI improvements, or cross-platform fixes.
 
-## Getting Started
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature-name`
-3. Make your changes
-4. Run tests: `python -m pytest tests/`
-5. Submit a pull request
-
-## Development Setup
+## Dev Setup
 
 ```bash
-# Clone the repository
 git clone https://github.com/sahilwadeaitech-art/SecurePath-Intelligence-Toolkit.git
 cd SecurePath-Intelligence-Toolkit
-
-# Create virtual environment
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# or: venv\Scripts\activate  # Windows
-
-# Install dependencies
+source venv/bin/activate
 pip install -r requirements.txt
-
-# Run the application
 python main.py
 ```
 
-## Code Standards
+## Making Changes
 
-- Follow PEP 8 style guidelines
-- Use type hints where practical
-- Document public functions with docstrings
-- Keep modules focused and single-purpose
-- Use descriptive variable and function names
+1. Fork and branch off `main`
+2. Keep commits focused — one thing per commit
+3. Run `python -m pytest tests/` before submitting
+4. Open a PR with a clear description of what changed and why
 
-## Areas for Contribution
+## Style
 
-### High Priority
-- Additional protocol visualizations
-- Improved animation smoothness
+- PEP 8
+- Type hints where it makes sense
+- Docstrings for public functions
+- Keep individual modules self-contained
+
+## Good First Issues
+
+- Additional protocol visualizations (802.11ax frames, etc.)
 - Accessibility improvements
-- Cross-platform testing (Windows/Linux/macOS)
+- Testing on different platforms
+- New chart/graph widgets
 
-### Educational Content
-- New learning modules (802.11ax, WPA3-Enterprise)
-- Improved diagram accuracy
-- Additional protocol field documentation
-- Quiz/assessment features
+## Commit Format
 
-### UI/UX
-- Dashboard widget improvements
-- Theme refinements
-- Responsive layout enhancements
-- New visualization components
-
-## Commit Messages
-
-Use clear, descriptive commit messages:
+Nothing too strict. Just be descriptive:
 
 ```
-feat: add channel congestion heatmap visualization
-fix: correct EAPOL frame field alignment in protocol explorer
-docs: update installation guide for Linux
-refactor: extract signal calculation to utility module
+add channel heatmap to signal scanner
+fix EAPOL field alignment on small screens
+refactor signal calc into utility
 ```
-
-## Pull Request Process
-
-1. Update documentation if adding new features
-2. Ensure all existing tests still pass
-3. Add tests for new functionality where applicable
-4. Update CHANGELOG.md with your changes
-5. Request review from maintainer
-
-## Code of Conduct
-
-- Be respectful and constructive
-- Focus on educational value
-- Never contribute code that could be used maliciously
-- Keep discussions professional and inclusive
-
-## Questions?
-
-Open a discussion or reach out if you're unsure about anything. We appreciate all contributions, no matter how small.

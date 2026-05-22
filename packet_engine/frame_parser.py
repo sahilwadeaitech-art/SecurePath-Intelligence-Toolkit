@@ -1,8 +1,4 @@
-"""
-Frame Parser
-Educational 802.11 frame parsing utilities for
-simulated packet analysis and visualization.
-"""
+"""802.11 frame control parsing and MAC formatting utils."""
 
 import struct
 from dataclasses import dataclass
@@ -35,7 +31,7 @@ class ManagementSubtype(IntEnum):
 
 @dataclass
 class ParsedFrame:
-    """Represents a parsed 802.11 frame for educational display."""
+    """Structured representation of a parsed 802.11 frame."""
     frame_type: FrameType
     subtype: int
     to_ds: bool
@@ -71,20 +67,20 @@ class ParsedFrame:
 
 def parse_frame_control(fc_bytes: bytes) -> dict:
     """
-    Parse the 802.11 Frame Control field (educational).
+    Parse the 2-byte Frame Control field from an 802.11 header.
 
-    Frame Control is the first 2 bytes of any 802.11 frame:
-    - Bits 0-1: Protocol Version
-    - Bits 2-3: Type (Management/Control/Data)
-    - Bits 4-7: Subtype
-    - Bit 8: To DS
-    - Bit 9: From DS
-    - Bit 10: More Fragments
-    - Bit 11: Retry
-    - Bit 12: Power Management
-    - Bit 13: More Data
-    - Bit 14: Protected Frame
-    - Bit 15: Order
+    Bit layout:
+    - 0-1: Protocol Version
+    - 2-3: Type (Management/Control/Data)
+    - 4-7: Subtype
+    - 8: To DS
+    - 9: From DS
+    - 10: More Fragments
+    - 11: Retry
+    - 12: Power Management
+    - 13: More Data
+    - 14: Protected Frame
+    - 15: Order
     """
     if len(fc_bytes) < 2:
         return {}
@@ -114,9 +110,6 @@ def format_mac(mac_bytes: bytes) -> str:
 
 
 def calculate_fcs(frame_data: bytes) -> int:
-    """
-    Calculate Frame Check Sequence (CRC-32) for educational purposes.
-    In real 802.11, FCS is the last 4 bytes of each frame.
-    """
+    """CRC-32 frame check sequence (last 4 bytes of real 802.11 frames)."""
     import binascii
     return binascii.crc32(frame_data) & 0xFFFFFFFF

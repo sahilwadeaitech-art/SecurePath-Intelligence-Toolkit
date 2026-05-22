@@ -1,8 +1,4 @@
-"""
-Signal Monitor
-Simulated wireless signal telemetry for educational
-signal analysis and channel monitoring concepts.
-"""
+"""Fake RF environment for the signal scanner."""
 
 import random
 import time
@@ -24,7 +20,7 @@ class SignalReading:
 
 
 class SignalMonitor:
-    """Simulated signal monitoring engine for educational use."""
+    """Generates fake signal readings with random fluctuation."""
 
     CHANNEL_FREQ_MAP = {
         1: 2412, 2: 2417, 3: 2422, 4: 2427, 5: 2432,

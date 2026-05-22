@@ -1,8 +1,4 @@
-"""
-Educational Attack Flow Diagrams Module
-Animated learning diagrams showing wireless security concepts,
-authentication workflows, and protocol exchange sequences.
-"""
+"""Protocol flow diagrams — WPA2 auth, deauth, WPA3-SAE sequences."""
 
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel,
@@ -134,7 +130,7 @@ class FlowStep(QFrame):
 
 
 class AttackFlowModule(QWidget):
-    """Educational protocol flow visualization."""
+    """Protocol flow diagram viewer."""
 
     def __init__(self, config):
         super().__init__()

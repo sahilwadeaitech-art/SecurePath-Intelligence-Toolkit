@@ -1,8 +1,4 @@
-"""
-WPA Handshake Simulation Lab
-Educational visualization of the WPA/WPA2 4-way handshake process
-with step-by-step EAPOL packet flow animation.
-"""
+"""WPA2 4-way handshake step-by-step simulation."""
 
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel,
@@ -99,7 +95,7 @@ class HandshakeStep(QFrame):
 
 
 class HandshakeLabModule(QWidget):
-    """WPA 4-Way Handshake educational simulation."""
+    """WPA 4-Way Handshake simulation panel."""
 
     def __init__(self, config):
         super().__init__()

@@ -1,44 +1,20 @@
-# Security Policy
+# Security
 
-## Purpose & Disclaimer
+## What this project does (and doesn't do)
 
-**SecurePath Intelligence Toolkit** is a strictly educational application designed for learning wireless security concepts in controlled lab environments.
+This is a simulation-only educational tool. It does **not**:
 
-This software:
-- Does NOT capture real wireless traffic
-- Does NOT perform actual network attacks
-- Does NOT exploit any vulnerabilities
-- Does NOT interact with live networks without authorization
+- Capture real wireless traffic
+- Interact with live networks
+- Perform any actual attacks
+- Exploit vulnerabilities
 
-All functionality is simulation-based for educational visualization only.
+Everything runs locally with generated/simulated data.
 
-## Responsible Use
+## Reporting issues
 
-This toolkit is intended for:
-- Cybersecurity students and educators
-- Networking professionals studying wireless protocols
-- Security researchers in authorized lab environments
-- Self-directed learners building defensive security knowledge
-
-**It is NOT intended for:**
-- Unauthorized network access
-- Real-world wireless exploitation
-- Bypassing security controls
-- Any illegal activity
-
-## Reporting Security Issues
-
-If you discover a security vulnerability in the application code itself (not in the simulated scenarios), please report it responsibly:
-
-1. **Do NOT** open a public issue
-2. Email: sahilwade.security@proton.me
-3. Include a clear description and steps to reproduce
-4. Allow 72 hours for initial response
+If you find a bug in the code (not in the simulated scenarios), please don't open a public issue. Email me at sahilwade.security@proton.me with details and reproduction steps.
 
 ## Dependencies
 
-We regularly audit dependencies for known vulnerabilities. If you notice an outdated or vulnerable dependency, please open an issue or submit a pull request.
-
-## License Compliance
-
-All educational materials and protocol descriptions are sourced from publicly available IEEE standards documentation and RFC publications.
+I try to keep deps up to date. If you spot something outdated or with a known CVE, feel free to open a PR or issue.

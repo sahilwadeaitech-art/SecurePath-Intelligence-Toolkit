@@ -1,11 +1,8 @@
-"""
-Theme Engine
-Provides the midnight tactical theme system for the application UI.
-"""
+"""Dark theme colors and QSS stylesheet."""
 
 
 class MidnightTheme:
-    """Ultra-dark tactical theme with cyan/blue accent system."""
+    """Color palette and stylesheet for the dark UI."""
 
     # Primary backgrounds
     BG_PRIMARY = "#0A0E1A"
@@ -45,12 +42,9 @@ class MidnightTheme:
 
     @classmethod
     def get_stylesheet(cls):
-        """Generate the complete application stylesheet."""
+        """Full QSS stylesheet for the app."""
         return f"""
-        /* ═══════════════════════════════════════════
-           SecurePath Intelligence Toolkit
-           Midnight Tactical Theme v1.4
-           ═══════════════════════════════════════════ */
+        /* SecurePath - Dark Theme */
 
         QMainWindow {{
             background-color: {cls.BG_PRIMARY};
@@ -61,7 +55,7 @@ class MidnightTheme:
             font-family: 'Segoe UI', 'Inter', sans-serif;
         }}
 
-        /* ─── Scrollbar Styling ─── */
+        /* ─── Scrollbar ─── */
         QScrollBar:vertical {{
             background: {cls.BG_SECONDARY};
             width: 8px;
@@ -81,7 +75,7 @@ class MidnightTheme:
             height: 0;
         }}
 
-        /* ─── Card Panels ─── */
+        /* ─── Cards ─── */
         QFrame#card {{
             background-color: {cls.BG_CARD};
             border: 1px solid {cls.BORDER_SUBTLE};
@@ -203,7 +197,7 @@ class MidnightTheme:
             width: 30px;
         }}
 
-        /* ─── Text Browser / Terminal ─── */
+        /* ─── Text / Terminal ─── */
         QTextBrowser, QTextEdit {{
             background-color: {cls.BG_PRIMARY};
             color: {cls.TEXT_PRIMARY};

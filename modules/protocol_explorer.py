@@ -1,8 +1,4 @@
-"""
-Protocol Explorer Module
-Interactive IEEE 802.11 protocol reference with frame
-structure visualization and field-level documentation.
-"""
+"""802.11 frame field reference — beacon, EAPOL, auth, deauth."""
 
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel,

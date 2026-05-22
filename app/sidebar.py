@@ -1,8 +1,4 @@
-"""
-Sidebar Navigation
-Provides the primary navigation interface with animated
-selection states and module switching.
-"""
+"""Sidebar nav with module switching."""
 
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QLabel, QPushButton,
@@ -15,7 +11,7 @@ from core.themes import MidnightTheme
 
 
 class NavButton(QPushButton):
-    """Custom navigation button with active state."""
+    """Sidebar button with active/inactive styling."""
 
     def __init__(self, text, icon_text, key, parent=None):
         super().__init__(parent)
@@ -68,7 +64,7 @@ class NavButton(QPushButton):
 
 
 class SidebarNavigation(QWidget):
-    """Primary sidebar navigation panel."""
+    """Left panel navigation."""
 
     def __init__(self, on_navigate):
         super().__init__()

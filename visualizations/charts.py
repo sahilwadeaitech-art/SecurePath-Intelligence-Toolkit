@@ -1,8 +1,4 @@
-"""
-Chart Components
-Reusable visualization widgets for signal graphs,
-channel distribution charts, and telemetry displays.
-"""
+"""Reusable chart widgets — signal line graph, channel bar chart."""
 
 import random
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QLabel, QFrame

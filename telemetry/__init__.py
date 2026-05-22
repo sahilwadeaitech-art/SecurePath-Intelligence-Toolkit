@@ -1,1 +1,1 @@
-"""SecurePath Intelligence Toolkit - Telemetry & Monitoring."""
+# telemetry / signal sim

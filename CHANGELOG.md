@@ -1,85 +1,52 @@
 # Changelog
 
-All notable changes to SecurePath Intelligence Toolkit are documented here.
+## 1.4.2 (2025-03-15)
 
-## [1.4.2] - 2025-03-15
+- Tuned dashboard refresh rate — was eating too much CPU on older machines
+- Fixed a memory issue when packet stream runs continuously for a while
+- Protocol explorer fields now align properly on 1080p displays
+- Sidebar remembers which tab you were on when restarting
 
-### Improved
-- Dashboard telemetry refresh rate optimization
-- Packet stream rendering performance for high-throughput simulation
-- Signal scanner table sorting consistency
+## 1.4.0 (2025-02-28)
 
-### Fixed
-- Protocol explorer field alignment on smaller displays
-- Sidebar navigation state persistence between sessions
-- Memory leak in continuous packet stream mode
-
-## [1.4.0] - 2025-02-28
-
-### Added
-- Protocol Explorer module with full frame field documentation
-- WPA3-SAE flow diagram in attack flows module
-- Channel congestion indicators in signal scanner
+- Added protocol explorer (full field breakdown for beacon, EAPOL, auth frames)
+- WPA3-SAE flow added to the protocol diagrams section
 - Hex dump preview in packet inspector
+- Channel congestion indicators in signal scanner
+- Lazy-loading modules to speed up startup
+- Fixed some contrast issues in the theme
 
-### Improved
-- Overall theme consistency and contrast ratios
-- Animation smoothness on 60Hz displays
-- Reduced startup time by lazy-loading modules
+## 1.3.1 (2025-01-20)
 
-## [1.3.1] - 2025-01-20
+- Fixed scroll jump in router security checklist
+- Password entropy calc was wrong for some special characters
+- Cleaned up timer leaks when switching away from handshake module
 
-### Fixed
-- Router security checklist scroll behavior
-- Password analyzer entropy calculation for special characters
-- Handshake simulation timer cleanup on module switch
+## 1.3.0 (2025-01-08)
 
-## [1.3.0] - 2025-01-08
+- New module: Router Security Assessment (checklist-based scoring)
+- New module: Protocol Flow Diagrams (WPA2 auth, deauth, SAE)
+- Signal scanner now color-codes by signal strength
+- Sidebar animations feel smoother
+- Dashboard cards have hover transitions now
 
-### Added
-- Router Security Assessment module
-- Educational Attack Flow Diagrams
-- Deauthentication concept explanation
-- Signal strength color coding in scanner
+## 1.2.0 (2024-11-15)
 
-### Improved
-- Sidebar navigation animations
-- Card hover effects and transitions
-- Overall dashboard layout responsiveness
+- Added password strength analyzer (entropy, crack time, common password check)
+- Signal scanner with simulated network table
+- Better color coding in packet stream by frame type
 
-## [1.2.0] - 2024-11-15
+## 1.1.0 (2024-10-02)
 
-### Added
-- Password Strength Analyzer with entropy scoring
-- Brute-force time estimation display
-- Common password database checks
-- Signal Scanner with simulated network discovery
+- WPA handshake simulation lab
+- Step-by-step 4-way handshake walkthrough
+- Key derivation panel explaining PMK/PTK
+- Event log for simulation steps
+- Theme cleanup, sidebar fixes
 
-### Improved
-- Packet stream color coding by frame type
-- Handshake lab step descriptions expanded
+## 1.0.0 (2024-08-20)
 
-## [1.1.0] - 2024-10-02
-
-### Added
-- WPA Handshake Simulation Lab
-- 4-way handshake step-by-step visualization
-- Key derivation educational panel
-- Simulation event log
-
-### Improved
-- Theme color consistency
-- Sidebar active state visibility
-- Overall performance on startup
-
-## [1.0.0] - 2024-08-20
-
-### Initial Release
-- Core application framework (PyQt6)
-- Midnight tactical theme system
-- Sidebar navigation
-- Dashboard with metrics overview
-- Packet Stream Visualization
-- Live simulated packet capture display
-- Frame inspector panel
-- Basic project documentation
+- Initial version
+- PyQt6 framework, dark theme, sidebar navigation
+- Dashboard with metrics
+- Packet stream viewer with frame inspector

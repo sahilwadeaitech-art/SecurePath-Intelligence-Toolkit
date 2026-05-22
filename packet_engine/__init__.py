@@ -1,1 +1,1 @@
-"""SecurePath Intelligence Toolkit - Packet Analysis Engine."""
+# packet parsing helpers

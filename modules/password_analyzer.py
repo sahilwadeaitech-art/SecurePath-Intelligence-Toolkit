@@ -1,8 +1,4 @@
-"""
-Password Strength Analyzer Module
-Educational password analysis with entropy scoring,
-brute-force estimation, and security recommendations.
-"""
+"""Password strength scoring — entropy, crack time, pattern detection."""
 
 import math
 import re
@@ -19,7 +15,7 @@ from core.themes import MidnightTheme
 
 
 
-# Common weak passwords for educational checking
+# common weak passwords (rockyou subset for checking)
 COMMON_PASSWORDS = {
     "password", "123456", "12345678", "qwerty", "abc123",
     "monkey", "1234567", "letmein", "trustno1", "dragon",
@@ -69,7 +65,7 @@ class StrengthMeter(QFrame):
 
 
 class PasswordAnalyzerModule(QWidget):
-    """Educational password strength analysis panel."""
+    """Password strength analysis panel."""
 
     def __init__(self, config):
         super().__init__()

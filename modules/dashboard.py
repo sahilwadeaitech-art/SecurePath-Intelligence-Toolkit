@@ -1,8 +1,4 @@
-"""
-Dashboard Module
-Main overview panel displaying system metrics, recent activity,
-and quick-access intelligence summaries.
-"""
+"""Dashboard — overview metrics, activity log, progress bars."""
 
 import random
 from PyQt6.QtWidgets import (
@@ -16,7 +12,7 @@ from core.themes import MidnightTheme
 
 
 class MetricCard(QFrame):
-    """Elevated metric display card."""
+    """Single stat card with a big number and label."""
 
     def __init__(self, title, value, subtitle, color=None):
         super().__init__()
@@ -91,7 +87,7 @@ class ActivityItem(QFrame):
 
 
 class DashboardModule(QWidget):
-    """Main dashboard overview panel."""
+    """Overview panel with metrics, activity feed, and progress tracking."""
 
     def __init__(self, config):
         super().__init__()

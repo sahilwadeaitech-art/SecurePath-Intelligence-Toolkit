@@ -1,8 +1,4 @@
-"""
-Router Security Checklist Module
-Educational router configuration security assessment
-with scoring, recommendations, and best practices.
-"""
+"""Router security checklist with pass/warn/fail scoring."""
 
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel,

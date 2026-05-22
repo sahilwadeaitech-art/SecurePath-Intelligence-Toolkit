@@ -1,8 +1,4 @@
-"""
-Signal Scanner Dashboard
-Simulated wireless environment scanner with channel visualization,
-signal strength monitoring, and network topology display.
-"""
+"""Simulated Wi-Fi scanner — network table with signal monitoring."""
 
 import random
 from PyQt6.QtWidgets import (
@@ -17,7 +13,7 @@ from core.themes import MidnightTheme
 
 
 class SimulatedNetwork:
-    """Represents a simulated wireless network for educational display."""
+    """Generates fake network entries for the scanner table."""
 
     SSID_POOL = [
         "HomeNet_5G", "OfficeWiFi", "CafeConnect", "GuestNetwork",

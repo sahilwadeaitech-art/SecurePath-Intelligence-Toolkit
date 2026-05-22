@@ -1,1 +1,1 @@
-"""SecurePath Intelligence Toolkit - Core Module."""
+# core utilities

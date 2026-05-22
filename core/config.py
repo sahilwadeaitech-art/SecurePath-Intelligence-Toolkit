@@ -1,7 +1,4 @@
-"""
-Application Configuration Manager
-Handles all runtime settings and user preferences.
-"""
+"""App configuration and defaults."""
 
 import os
 import yaml
@@ -9,7 +6,7 @@ from pathlib import Path
 
 
 class AppConfig:
-    """Central configuration for SecurePath Intelligence Toolkit."""
+    """Global app settings. User overrides loaded from ~/.securepath/config.yaml."""
 
     APP_NAME = "SecurePath Intelligence Toolkit"
     VERSION = "1.4.2"
@@ -46,7 +43,7 @@ class AppConfig:
         self._load_user_config()
 
     def _load_user_config(self):
-        """Load user-specific configuration overrides."""
+        """Try loading user config overrides from disk."""
         if self._config_path.exists():
             try:
                 with open(self._config_path, 'r') as f:
@@ -55,11 +52,11 @@ class AppConfig:
                 self._user_config = {}
 
     def get(self, key, default=None):
-        """Get configuration value with user override support."""
+        """Get a config value (user override takes precedence)."""
         return self._user_config.get(key, getattr(self, key, default))
 
     def save_user_config(self):
-        """Persist user configuration to disk."""
+        """Write user config to disk."""
         self._config_path.parent.mkdir(parents=True, exist_ok=True)
         with open(self._config_path, 'w') as f:
             yaml.dump(self._user_config, f, default_flow_style=False)

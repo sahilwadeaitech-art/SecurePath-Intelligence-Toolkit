@@ -1,12 +1,6 @@
 #!/usr/bin/env python3
 """
-SecurePath Intelligence Toolkit
-================================
-A modern educational cybersecurity desktop application for wireless
-security learning, packet visualization, and protocol analysis.
-
-Developed by Sahil Wade
-Version: 1.4.2
+SecurePath Intelligence Toolkit - main entry point.
 """
 
 import sys
@@ -22,7 +16,7 @@ from core.logger import setup_logger
 
 
 def main():
-    """Initialize and launch SecurePath Intelligence Toolkit."""
+    """Boot up the app."""
     logger = setup_logger()
     logger.info("Starting SecurePath Intelligence Toolkit v1.4.2")
 

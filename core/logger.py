@@ -1,7 +1,4 @@
-"""
-Logging Configuration
-Provides structured logging for the application runtime.
-"""
+"""Logging setup — file + console output."""
 
 import logging
 import os
@@ -10,7 +7,7 @@ from pathlib import Path
 
 
 def setup_logger(level=logging.INFO):
-    """Configure and return the application logger."""
+    """Set up file + console logging. Returns the logger instance."""
     log_dir = Path(__file__).parent.parent / "logs"
     log_dir.mkdir(exist_ok=True)
 

@@ -1,56 +1,29 @@
-# Architecture Overview
+# Architecture Notes
 
-## Design Philosophy
+Quick overview of how things are structured.
 
-SecurePath Intelligence Toolkit follows a modular architecture where each learning module operates independently within a shared framework. This allows new educational modules to be added without modifying existing code.
+## Layout
 
-## Core Components
+- `app/` — The shell. Main window, sidebar, header bar.
+- `core/` — Shared stuff: config values, theme colors/stylesheet, logging setup.
+- `modules/` — Each tab in the sidebar is a module. They're all independent QWidgets.
+- `simulations/` — Backend logic for the handshake sim (key derivation, state machine).
+- `packet_engine/` — Utilities for parsing/formatting 802.11 frame structures.
+- `telemetry/` — Signal monitor simulation (fake RF readings).
+- `visualizations/` — Reusable chart components (signal graphs, bar charts).
 
-### Application Shell (`app/`)
-- `main_window.py` - Window management, module loading, layout orchestration
-- `sidebar.py` - Navigation state, module switching, visual indicators
+## How modules work
 
-### Theme Engine (`core/themes.py`)
-The Midnight Tactical theme provides a consistent visual identity:
-- Ultra-dark backgrounds for reduced eye strain
-- High-contrast text hierarchy
-- Cyan/blue accent system for interactive elements
-- Status color coding (green/orange/red/cyan)
+Each module gets an `AppConfig` instance and builds its own UI. They manage their own timers and state. The main window holds them in a `QStackedWidget` and just switches the visible index when you click sidebar items.
 
-### Module System (`modules/`)
-Each module is a self-contained QWidget that:
-- Receives an `AppConfig` instance
-- Manages its own state and timers
-- Implements its own UI layout
-- Handles user interactions independently
+No shared mutable state between modules — they don't talk to each other.
 
-### Simulation Engines (`simulations/`, `telemetry/`)
-Backend logic for educational simulations:
-- Stateless computation functions
-- Configurable parameters
-- No external network access
+## Why PyQt6
 
-### Packet Engine (`packet_engine/`)
-Educational frame parsing utilities:
-- Structure definitions for 802.11 frames
-- Field extraction and formatting
-- No actual packet capture (simulation only)
+Tried Electron first, it was too heavy. Looked at Dear ImGui but wanted proper widget layouts. PyQt6 gives native performance and good enough styling through QSS. The dark theme is just one big stylesheet.
 
-## Data Flow
+## Simulation approach
 
-```
-User Interaction
-    └── Sidebar Navigation
-         └── Module Activation (QStackedWidget)
-              └── Module-specific UI
-                   └── Simulation Engine (if applicable)
-                        └── Visualization Update
-```
+Everything is fake data. Packet stream generates random but structurally correct frames. Signal scanner creates a fixed set of networks with randomized signal fluctuation. Handshake lab walks through a state machine with configurable timing.
 
-## Key Design Decisions
-
-1. **PyQt6 over web frameworks** - Native performance, no browser overhead, desktop-native feel
-2. **No real network interaction** - Purely educational, no liability concerns
-3. **Simulated data** - Reproducible, safe, controllable learning environment
-4. **Modular architecture** - Easy to extend with new learning topics
-5. **Single-window MDI** - All modules accessible from sidebar, no window management complexity
+No sockets, no pcap, no actual network I/O anywhere in the codebase.

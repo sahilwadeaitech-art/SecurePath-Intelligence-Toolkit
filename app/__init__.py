@@ -1,1 +1,1 @@
-"""SecurePath Intelligence Toolkit - Application UI Module."""
+# app UI components

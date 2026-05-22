@@ -1,8 +1,4 @@
-"""
-Packet Stream Visualization Module
-Real-time simulated packet stream analysis with protocol
-breakdowns, frame inspection, and timing visualization.
-"""
+"""Simulated 802.11 packet stream with live rendering."""
 
 import random
 import time
@@ -18,7 +14,7 @@ from core.themes import MidnightTheme
 
 
 class PacketEntry:
-    """Simulated packet data structure."""
+    """Generate fake but realistic-looking 802.11 packet data."""
 
     FRAME_TYPES = [
         ("Beacon", "802.11 Management", "#00D4FF"),

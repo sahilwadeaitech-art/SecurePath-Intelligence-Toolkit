@@ -1,8 +1,4 @@
-"""
-Main Application Window
-The primary container for SecurePath Intelligence Toolkit,
-housing the sidebar navigation and module content area.
-"""
+"""Main window — holds the sidebar + stacked module content."""
 
 from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QHBoxLayout, QVBoxLayout,
@@ -24,7 +20,7 @@ from modules.protocol_explorer import ProtocolExplorerModule
 
 
 class MainWindow(QMainWindow):
-    """Primary application window with sidebar navigation."""
+    """App window — sidebar on the left, content stack on the right."""
 
     def __init__(self, config):
         super().__init__()

@@ -1,8 +1,4 @@
-"""
-WPA2 Handshake Simulation Engine
-Provides the educational simulation logic for the 4-way
-handshake process visualization.
-"""
+"""Handshake sim backend — state machine + key derivation."""
 
 import os
 import hashlib
@@ -25,7 +21,7 @@ class HandshakeState(Enum):
 
 @dataclass
 class HandshakeContext:
-    """Educational simulation context for a WPA2 handshake."""
+    """Holds state for a single simulated WPA2 handshake."""
     ssid: str = "LabNetwork"
     passphrase: str = "SecureP@ss2024"
     ap_mac: str = "aa:bb:cc:11:22:33"
@@ -39,11 +35,8 @@ class HandshakeContext:
 
     def derive_pmk(self) -> bytes:
         """
-        Derive PMK from passphrase and SSID (educational).
-
+        Derive PMK from passphrase and SSID.
         PMK = PBKDF2(HMAC-SHA1, passphrase, ssid, 4096, 256)
-
-        Note: This is a simplified educational demonstration.
         """
         self.pmk = hashlib.pbkdf2_hmac(
             'sha1',
@@ -56,16 +49,13 @@ class HandshakeContext:
 
     def derive_ptk(self) -> bytes:
         """
-        Derive PTK from PMK, nonces, and MAC addresses (educational).
-
-        PTK = PRF-X(PMK, "Pairwise key expansion",
-                    Min(AA,SPA) || Max(AA,SPA) ||
-                    Min(ANonce,SNonce) || Max(ANonce,SNonce))
+        Derive PTK from PMK, nonces, and MACs.
+        Simplified version of the actual PRF-X expansion.
         """
         if not self.pmk:
             self.derive_pmk()
 
-        # Simplified PRF for educational purposes
+        # Simplified PRF
         data = (
             self.pmk +
             self.anonce +
@@ -105,7 +95,7 @@ class HandshakeContext:
         return self.state
 
     def get_step_description(self) -> str:
-        """Get educational description of current state."""
+        """Human-readable description of what's happening at this step."""
         descriptions = {
             HandshakeState.IDLE: "Ready to begin handshake simulation",
             HandshakeState.MSG1_SENT: (
